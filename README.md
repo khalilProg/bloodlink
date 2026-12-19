@@ -156,3 +156,7 @@ The platform connects **donors**, **blood banks**, and **collection entities** t
 | **flask-cors** | Cross-origin requests |
 
 
+
+## Local Docker development
+
+Run `docker compose up --build -d`, then `docker compose exec app php bin/console doctrine:migrations:migrate --no-interaction`. Open http://localhost:8080. Mail is captured at http://localhost:8025. External integrations require their own credentials. Data persists in the Docker volume.
