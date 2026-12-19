@@ -179,3 +179,7 @@ docker compose -p bloodlink-fresh exec -u www-data app php bin/console importmap
 ```
 
 The separate app opens at http://localhost:8082. Use `-p bloodlink-fresh` for subsequent Compose commands on that copy. If you need data from the original database, back it up and reconcile its schema before importing records.
+
+### Demo data
+
+After creating the local schema, run `docker compose exec -u www-data app php bin/console app:seed-demo` to add three fictional campaigns, collection centers, and stock entries. For the separate recovery stack, add `-p bloodlink-fresh` to the Compose command. The command runs in the development environment and skips campaigns already present.
