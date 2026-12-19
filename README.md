@@ -159,4 +159,23 @@ The platform connects **donors**, **blood banks**, and **collection entities** t
 
 ## Local Docker development
 
-Run `docker compose up --build -d`, then `docker compose exec app php bin/console doctrine:migrations:migrate --no-interaction`. Open http://localhost:8080. Mail is captured at http://localhost:8025. External integrations require their own credentials. Data persists in the Docker volume.
+For a new local database, start the stack and create the schema once from the current Doctrine mappings:
+
+```sh
+docker compose up --build -d
+docker compose exec -u www-data app php bin/console doctrine:schema:create
+docker compose exec -u www-data app php bin/console importmap:install
+```
+
+Open http://localhost:8080. Mail is captured at http://localhost:8025. External integrations require their own credentials. Data persists in the Docker volume.
+
+The upstream migrations contain overlapping snapshots. For example, both `Version20260204211838` and `Version20260206150324` create `client`, with different columns. A failed MySQL migration can leave tables behind. If you already tried the migration command, start a separate Compose project with its own empty database volume and ports to keep the original database available:
+
+```sh
+export BLOODLINK_HTTP_PORT=8082 BLOODLINK_MAIL_PORT=8026
+docker compose -p bloodlink-fresh up --build -d
+docker compose -p bloodlink-fresh exec -u www-data app php bin/console doctrine:schema:create
+docker compose -p bloodlink-fresh exec -u www-data app php bin/console importmap:install
+```
+
+The separate app opens at http://localhost:8082. Use `-p bloodlink-fresh` for subsequent Compose commands on that copy. If you need data from the original database, back it up and reconcile its schema before importing records.

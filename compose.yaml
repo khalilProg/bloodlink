@@ -2,7 +2,7 @@ services:
   app:
     build: .
     ports:
-      - "8080:80"
+      - "127.0.0.1:${BLOODLINK_HTTP_PORT:-8080}:80"
     environment:
       APP_ENV: dev
       DATABASE_URL: 'mysql://bloodlink:bloodlink@database:3306/bloodlink?serverVersion=8.0.32&charset=utf8mb4'
@@ -27,6 +27,6 @@ services:
   mailer:
     image: axllent/mailpit:latest
     ports:
-      - "8025:8025"
+      - "127.0.0.1:${BLOODLINK_MAIL_PORT:-8025}:8025"
 volumes:
   database_data:

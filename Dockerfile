@@ -5,5 +5,7 @@ ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf && sed -ri 's!AllowOverride None!AllowOverride All!g' /etc/apache2/apache2.conf
 WORKDIR /var/www/html
 COPY . .
-RUN composer install --no-interaction --prefer-dist --no-scripts && mkdir -p var && chown -R www-data:www-data var
+RUN composer install --no-interaction --prefer-dist --no-scripts \
+    && mkdir -p var assets/vendor \
+    && chown -R www-data:www-data var assets/vendor
 EXPOSE 80
